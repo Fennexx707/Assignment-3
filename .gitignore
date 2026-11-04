@@ -1,0 +1,4 @@
+node_modules
+.env
+_old_skeleton
+.DS_Store
