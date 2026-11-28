@@ -4,6 +4,7 @@ const cleanBody = (body) => {
   const data = { ...body };
   delete data.hashed_password;
   delete data.salt;
+  delete data.role; // role can only be set directly in the database
   return data;
 };
 

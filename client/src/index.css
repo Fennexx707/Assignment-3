@@ -135,3 +135,14 @@ img { max-width: 100%; height: auto; display: block; }
   html { scroll-behavior: auto; }
   .pulse path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ---------- Auth and CRUD screens ---------- */
+.form-error { background: #fdecec; border: 1px solid #e5a3a3; color: #8a1f1f; padding: 0.7rem 1rem; border-radius: 8px; }
+.admin-form { background: var(--mint); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+.record-list { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.record-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+.button.danger { border-color: #b3261e; color: #b3261e; }
+.button.danger:hover { background: #fdecec; }
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+.nav-signout { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.8rem; font: inherit; font-weight: 500; color: var(--ink); cursor: pointer; }
+.nav-signout:hover { background: var(--mint); }

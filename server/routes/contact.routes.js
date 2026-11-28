@@ -1,19 +1,19 @@
 import express from 'express';
 import ctrl from '../controllers/contact.controller.js';
-import { requireSignin } from '../controllers/auth.controller.js';
+import { requireSignin, requireAdmin } from '../controllers/auth.controller.js';
 
 const router = express.Router();
 
 router
   .route('/api/contacts')
-  .get(requireSignin, ctrl.list)
+  .get(requireSignin, requireAdmin, ctrl.list)
   .post(ctrl.create)
-  .delete(requireSignin, ctrl.removeAll);
+  .delete(requireSignin, requireAdmin, ctrl.removeAll);
 
 router
   .route('/api/contacts/:id')
-  .get(requireSignin, ctrl.read)
-  .put(requireSignin, ctrl.update)
-  .delete(requireSignin, ctrl.remove);
+  .get(requireSignin, requireAdmin, ctrl.read)
+  .put(requireSignin, requireAdmin, ctrl.update)
+  .delete(requireSignin, requireAdmin, ctrl.remove);
 
 export default router;

@@ -3,10 +3,12 @@ import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import { navigationLinks } from '../data/portfolioData.js'
+import { useAuth } from '../context/AuthContext.jsx'
 
 export default function NavBar() {
 
   const [menuIsOpen, setMenuIsOpen] = useState(false)
+  const { user, isAdmin, signout } = useAuth()
 
   return (
     <header className="site-header">
@@ -37,6 +39,23 @@ export default function NavBar() {
               </NavLink>
             </li>
           ))}
+          {isAdmin && (
+            <li>
+              <NavLink to="/messages" onClick={() => setMenuIsOpen(false)}>Messages</NavLink>
+            </li>
+          )}
+          {user ? (
+            <li>
+              <button className="nav-signout" onClick={() => { setMenuIsOpen(false); signout() }}>
+                Sign out ({user.name})
+              </button>
+            </li>
+          ) : (
+            <>
+              <li><NavLink to="/signin" onClick={() => setMenuIsOpen(false)}>Sign in</NavLink></li>
+              <li><NavLink to="/signup" onClick={() => setMenuIsOpen(false)}>Sign up</NavLink></li>
+            </>
+          )}
         </ul>
       </nav>
     </header>

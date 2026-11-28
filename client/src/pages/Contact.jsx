@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ownerInfo } from '../data/portfolioData.js'
+import { api } from '../api.js'
 
 const emptyForm = {
   firstName: '',
@@ -14,16 +15,35 @@ const emptyForm = {
 export default function Contact() {
   const navigate = useNavigate()
   const [formData, setFormData] = useState(emptyForm)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
 
   function handleChange(event) {
     const { name, value } = event.target
     setFormData({ ...formData, [name]: value })
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    console.log('Contact form submitted:', formData)
-    navigate('/', { state: { submittedName: formData.firstName } })
+    setError('')
+    setBusy(true)
+    try {
+      await api('/api/contacts', {
+        method: 'POST',
+        body: {
+          firstname: formData.firstName,
+          lastname: formData.lastName,
+          email: formData.email,
+          contactNumber: formData.contactNumber,
+          message: formData.message,
+        },
+      })
+      navigate('/', { state: { submittedName: formData.firstName } })
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -54,6 +74,7 @@ export default function Contact() {
         </aside>
 
         <form className="contact-form" onSubmit={handleSubmit}>
+          {error && <p className="form-error" role="alert">{error}</p>}
           <div className="field-row">
             <label>
               First name
@@ -80,7 +101,7 @@ export default function Contact() {
             <textarea name="message" rows="5" value={formData.message} onChange={handleChange} required />
           </label>
 
-          <button className="button primary" type="submit">Send message</button>
+          <button className="button primary" type="submit" disabled={busy}>{busy ? 'Sending...' : 'Send message'}</button>
         </form>
       </div>
     </section>

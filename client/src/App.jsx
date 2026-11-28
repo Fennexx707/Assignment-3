@@ -9,6 +9,10 @@ import Projects from './pages/Projects.jsx'
 import Education from './pages/Education.jsx'
 import Services from './pages/Services.jsx'
 import Contact from './pages/Contact.jsx'
+import SignIn from './pages/SignIn.jsx'
+import SignUp from './pages/SignUp.jsx'
+import Messages from './pages/Messages.jsx'
+import AdminRoute from './components/AdminRoute.jsx'
 
 export default function App() {
   return (
@@ -23,6 +27,9 @@ export default function App() {
           <Route path="/education" element={<Education />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/messages" element={<AdminRoute><Messages /></AdminRoute>} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

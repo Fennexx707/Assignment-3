@@ -1,15 +1,15 @@
 import express from 'express';
 import ctrl from '../controllers/user.controller.js';
-import { requireSignin, hasAuthorization } from '../controllers/auth.controller.js';
+import { requireSignin, requireAdmin, hasAuthorization } from '../controllers/auth.controller.js';
 
 const router = express.Router();
 
 // sign up is public, everything else needs a token
 router
   .route('/api/users')
-  .get(requireSignin, ctrl.list)
+  .get(requireSignin, requireAdmin, ctrl.list)
   .post(ctrl.create)
-  .delete(requireSignin, ctrl.removeAll);
+  .delete(requireSignin, requireAdmin, ctrl.removeAll);
 
 router
   .route('/api/users/:id')

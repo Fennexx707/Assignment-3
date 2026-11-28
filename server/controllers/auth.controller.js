@@ -2,6 +2,13 @@ import jwt from 'jsonwebtoken';
 import User from '../models/user.model.js';
 import config from '../../config/config.js';
 
+const publicUser = (user) => ({
+  _id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+});
+
 const signin = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -12,9 +19,9 @@ const signin = async (req, res) => {
     if (!user || !user.authenticate(password)) {
       return res.status(401).json({ error: 'Email and password do not match.' });
     }
-    const token = jwt.sign({ _id: user._id }, config.jwtSecret, { expiresIn: '1d' });
+    const token = jwt.sign({ _id: user._id, role: user.role }, config.jwtSecret, { expiresIn: '1d' });
     res.cookie('t', token, { httpOnly: true, maxAge: 24 * 60 * 60 * 1000 });
-    return res.json({ token, user: { _id: user._id, name: user.name, email: user.email } });
+    return res.json({ token, user: publicUser(user) });
   } catch (err) {
     return res.status(401).json({ error: 'Could not sign in' });
   }
@@ -39,10 +46,21 @@ const requireSignin = (req, res, next) => {
   }
 };
 
+// admin only: the role is re-read from the database so a demoted admin loses access immediately
+const requireAdmin = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.auth && req.auth._id);
+    if (user && user.role === 'admin') return next();
+    return res.status(403).json({ error: 'Admin access required.' });
+  } catch (err) {
+    return res.status(403).json({ error: 'Admin access required.' });
+  }
+};
+
 // a user can only change/delete their own account
 const hasAuthorization = (req, res, next) => {
   if (req.auth && req.auth._id === req.params.id) return next();
   return res.status(403).json({ error: 'User is not authorized.' });
 };
 
-export { signin, signout, requireSignin, hasAuthorization };
+export { signin, signout, requireSignin, requireAdmin, hasAuthorization };
